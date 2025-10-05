@@ -1,0 +1,35 @@
+{
+  "name": "xss-lab",
+  "version": "1.0.0",
+  "description": "A comprehensive XSS learning platform from beginner to expert level",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx http-server . -p 3000 -o -c-1",
+    "serve": "npx http-server . -p 8080",
+    "build": "echo 'No build process needed - static files only'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "xss",
+    "cross-site-scripting",
+    "security",
+    "education",
+    "web-security",
+    "penetration-testing",
+    "cybersecurity"
+  ],
+  "author": "XSS Lab",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/xss-lab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/xss-lab/issues"
+  },
+  "homepage": "https://github.com/your-username/xss-lab#readme"
+}

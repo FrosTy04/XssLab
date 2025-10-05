@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Lab Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .demo-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        h1 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        p {
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .features h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .features ul {
+            color: #4a5568;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🎯 XSS Lab</h1>
+        <p>Master Cross-Site Scripting from Beginner to Expert</p>
+        
+        <div class="features">
+            <h3>🚀 What You'll Learn:</h3>
+            <ul>
+                <li><strong>16+ Interactive Challenges</strong> - From basic to expert level</li>
+                <li><strong>Real-time Testing</strong> - Test your payloads instantly</li>
+                <li><strong>Comprehensive Defense Guide</strong> - Learn protection strategies</li>
+                <li><strong>Progress Tracking</strong> - Monitor your learning journey</li>
+                <li><strong>Hints & Solutions</strong> - Get help when you need it</li>
+            </ul>
+        </div>
+        
+        <div class="features">
+            <h3>📚 Challenge Levels:</h3>
+            <ul>
+                <li><strong>Beginner:</strong> Basic reflected, stored, and DOM-based XSS</li>
+                <li><strong>Intermediate:</strong> Filter bypasses and encoding techniques</li>
+                <li><strong>Advanced:</strong> CSP bypasses and prototype pollution</li>
+                <li><strong>Expert:</strong> Mutation XSS and WebAssembly exploitation</li>
+            </ul>
+        </div>
+        
+        <a href="index.html" class="btn">🎮 Start Learning</a>
+        <a href="defense.html" class="btn btn-secondary">🛡️ Defense Guide</a>
+        
+        <p style="margin-top: 30px; font-size: 0.9em; color: #a0aec0;">
+            No installation required - runs entirely in your browser!
+        </p>
+    </div>
+</body>
+</html>

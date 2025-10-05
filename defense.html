@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Defense Guide - XSS Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .defense-section {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .defense-section h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .defense-section h4 {
+            color: #4a5568;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+        }
+        
+        .code-example {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .good-practice {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .bad-practice {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Lab
+        </a>
+        
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> XSS Defense Guide</h1>
+            <p>Learn how to protect your applications from Cross-Site Scripting attacks</p>
+        </header>
+
+        <div class="defense-section">
+            <h3><i class="fas fa-info-circle"></i> What is XSS?</h3>
+            <p>Cross-Site Scripting (XSS) is a security vulnerability that allows attackers to inject malicious scripts into web pages viewed by other users. These scripts can steal sensitive information, manipulate page content, or perform actions on behalf of the user.</p>
+            
+            <h4>Types of XSS:</h4>
+            <ul>
+                <li><strong>Reflected XSS:</strong> The malicious script is reflected off the web server, such as in an error message or search result.</li>
+                <li><strong>Stored XSS:</strong> The malicious script is permanently stored on the target server, such as in a database.</li>
+                <li><strong>DOM-based XSS:</strong> The vulnerability exists in client-side code where the DOM is modified with user-controlled data.</li>
+            </ul>
+        </div>
+
+        <div class="defense-section">
+            <h3><i class="fas fa-lock"></i> Input Validation & Sanitization</h3>
+            
+            <h4>1. Input Validation</h4>
+            <div class="good-practice">
+                <strong>✅ Good Practice:</strong>
+                <div class="code-example">
+// Validate input type and format
+function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+// Validate length
+function validateInput(input, maxLength) {
+    return input && input.length <= maxLength;
+}
+                </div>
+            </div>
+            
+            <div class="bad-practice">
+                <strong>❌ Bad Practice:</strong>
+                <div class="code-example">
+// No validation - dangerous!
+document.getElementById('output').innerHTML = userInput;
+                </div>
+            </div>
+
+            <h4>2. Output Encoding</h4>
+            <div class="good-practice">
+                <strong>✅ Good Practice:</strong>
+                <div class="code-example">
+// HTML encoding
+function htmlEncode(str) {
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;')
+        .replace(/\//g, '&#x2F;');
+}
+
+// Use textContent instead of innerHTML
+document.getElementById('output').textContent = userInput;
+                </div>
+            </div>
+        </div>
+
+        <div class="defense-section">
+            <h3><i class="fas fa-cog"></i> Content Security Policy (CSP)</h3>
+            
+            <p>CSP is a security standard that helps prevent XSS attacks by specifying which resources the browser is allowed to load and execute.</p>
+            
+            <h4>Basic CSP Implementation:</h4>
+            <div class="code-example">
+&lt;meta http-equiv="Content-Security-Policy" 
+      content="default-src 'self'; 
+               script-src 'self' 'unsafe-inline'; 
+               style-src 'self' 'unsafe-inline';"&gt;
+            </div>
+            
+            <h4>Strict CSP (Recommended):</h4>
+            <div class="code-example">
+&lt;meta http-equiv="Content-Security-Policy" 
+      content="default-src 'none'; 
+               script-src 'self'; 
+               style-src 'self'; 
+               img-src 'self' data:; 
+               connect-src 'self';"&gt;
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Warning:</strong> Avoid 'unsafe-inline' and 'unsafe-eval' in production CSP policies as they significantly reduce security.
+            </div>
+        </div>
+
+        <div class="defense-section">
+            <h3><i class="fas fa-code"></i> Safe Coding Practices</h3>
+            
+            <h4>1. Use Safe DOM Methods</h4>
+            <div class="good-practice">
+                <strong>✅ Safe Methods:</strong>
+                <div class="code-example">
+// Use textContent for text
+element.textContent = userInput;
+
+// Use createElement and appendChild
+const div = document.createElement('div');
+div.textContent = userInput;
+parentElement.appendChild(div);
+
+// Use setAttribute for attributes
+element.setAttribute('title', userInput);
+                </div>
+            </div>
+            
+            <div class="bad-practice">
+                <strong>❌ Dangerous Methods:</strong>
+                <div class="code-example">
+// Never use innerHTML with user input
+element.innerHTML = userInput;
+
+// Avoid eval() and similar functions
+eval(userInput);
+
+// Don't use document.write()
+document.write(userInput);
+                </div>
+            </div>
+
+            <h4>2. Use Libraries for Sanitization</h4>
+            <div class="code-example">
+// Using DOMPurify library
+const clean = DOMPurify.sanitize(userInput);
+element.innerHTML = clean;
+
+// Using a templating engine
+const template = Handlebars.compile('&lt;div&gt;{{name}}&lt;/div&gt;');
+const html = template({ name: userInput });
+            </div>
+        </div>
+
+        <div class="defense-section">
+            <h3><i class="fas fa-server"></i> Server-Side Protection</h3>
+            
+            <h4>1. HTTP Security Headers</h4>
+            <div class="code-example">
+// Set security headers
+app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('X-XSS-Protection', '1; mode=block');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+});
+            </div>
+            
+            <h4>2. Input Validation Middleware</h4>
+            <div class="code-example">
+// Express.js example
+const validator = require('validator');
+
+app.post('/api/comment', (req, res) => {
+    const { content } = req.body;
+    
+    // Validate input
+    if (!validator.isLength(content, { min: 1, max: 1000 })) {
+        return res.status(400).json({ error: 'Invalid content length' });
+    }
+    
+    // Sanitize input
+    const sanitizedContent = validator.escape(content);
+    
+    // Save to database
+    saveComment(sanitizedContent);
+    res.json({ success: true });
+});
+            </div>
+        </div>
+
+        <div class="defense-section">
+            <h3><i class="fas fa-tools"></i> Testing & Detection</h3>
+            
+            <h4>1. Automated Testing</h4>
+            <div class="code-example">
+// Using OWASP ZAP or similar tools
+// Test all input fields with XSS payloads
+const xssPayloads = [
+    '&lt;script&gt;alert("XSS")&lt;/script&gt;',
+    '&lt;img src=x onerror=alert("XSS")&gt;',
+    'javascript:alert("XSS")',
+    '&lt;svg onload=alert("XSS")&gt;&lt;/svg&gt;'
+];
+            </div>
+            
+            <h4>2. Manual Testing Checklist</h4>
+            <ul>
+                <li>Test all user input fields</li>
+                <li>Check URL parameters</li>
+                <li>Test file upload functionality</li>
+                <li>Verify error messages don't reflect user input</li>
+                <li>Check if CSP is properly implemented</li>
+                <li>Test with different browsers</li>
+            </ul>
+        </div>
+
+        <div class="defense-section">
+            <h3><i class="fas fa-graduation-cap"></i> Additional Resources</h3>
+            
+            <h4>OWASP Resources:</h4>
+            <ul>
+                <li><a href="https://owasp.org/www-community/attacks/xss/" target="_blank">OWASP XSS Prevention Cheat Sheet</a></li>
+                <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank">XSS Prevention Cheat Sheet</a></li>
+                <li><a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a></li>
+            </ul>
+            
+            <h4>Tools:</h4>
+            <ul>
+                <li><a href="https://github.com/cure53/DOMPurify" target="_blank">DOMPurify</a> - HTML sanitization library</li>
+                <li><a href="https://owasp.org/www-project-zap/" target="_blank">OWASP ZAP</a> - Web application security scanner</li>
+                <li><a href="https://portswigger.net/burp" target="_blank">Burp Suite</a> - Web vulnerability scanner</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

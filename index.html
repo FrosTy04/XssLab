@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Lab - Learn Cross-Site Scripting</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-shield-alt"></i> XSS Lab</h1>
+            <p>Master Cross-Site Scripting from Beginner to Expert</p>
+        </header>
+
+        <nav class="level-selector">
+            <button class="level-btn active" data-level="beginner">
+                <i class="fas fa-play"></i> Beginner
+            </button>
+            <button class="level-btn" data-level="intermediate">
+                <i class="fas fa-cog"></i> Intermediate
+            </button>
+            <button class="level-btn" data-level="advanced">
+                <i class="fas fa-fire"></i> Advanced
+            </button>
+            <button class="level-btn" data-level="expert">
+                <i class="fas fa-crown"></i> Expert
+            </button>
+            <a href="defense.html" class="level-btn" style="text-decoration: none;">
+                <i class="fas fa-shield-alt"></i> Defense Guide
+            </a>
+        </nav>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="challenges-container" id="challengesContainer">
+            <!-- Challenges will be loaded here -->
+        </div>
+
+        <div class="sidebar" id="sidebar">
+            <h3>Progress</h3>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-label">Completed:</span>
+                    <span class="stat-value" id="completedCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Total:</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+            </div>
+            
+            <h3>Hints</h3>
+            <div class="hints-container" id="hintsContainer">
+                <p>Select a challenge to see hints</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="challenges.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
